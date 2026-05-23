@@ -41,3 +41,9 @@ class Document:
 def register_document(number, title, author, executor):
     """Регистрирует новый документ."""
     return Document(number, title, author, executor)
+
+
+def archive_document(document):
+    """Переводит документ в архив."""
+    document.change_status("В архиве")
+    return document
