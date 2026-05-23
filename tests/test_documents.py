@@ -23,6 +23,16 @@ def test_register_document():
     assert document.status == "Исполнен"
 
 
+def test_change_status():
+    document = register_document(
+        number="Д-003/2026",
+        title="Письмо о согласовании",
+        author="Канцелярия",
+        executor="Исполнитель"
+    )
+    document.change_status("На исполнении")
+    assert document.status == "На исполнении"
+
 if __name__ == "__main__":
     test_register_document()
     print("Тест регистрации документа успешно выполнен")
